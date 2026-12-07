@@ -187,8 +187,9 @@ public:
             pad(s[i].paidTotal(), 12);
             cout << s[i].due() << "\n";
         }
-    } 
-// 5. Pending instalments: student-wise detail, student-wise summary, overall total
+    }
+
+    // 5. Pending instalments: student-wise detail, student-wise summary, overall total
     void pendingReport() {
         readFile();
         int all = 0;
@@ -214,8 +215,9 @@ public:
         cout << "-----------------------------------\n";
         pad("OVERALL TOTAL DUE", 22);
         cout << "Rs." << all << "\n";
-    } 
-// 6. Delete a student and all their payments
+    }
+
+    // 6. Delete a student and all their payments
     void deleteStudent() {
         int id;
         char c;
