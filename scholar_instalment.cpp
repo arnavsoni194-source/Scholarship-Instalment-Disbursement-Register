@@ -214,7 +214,37 @@ public:
         cout << "-----------------------------------\n";
         pad("OVERALL TOTAL DUE", 22);
         cout << "Rs." << all << "\n";
+    } 
+// 6. Delete a student and all their payments
+    void deleteStudent() {
+        int id;
+        char c;
+        cout << "Student ID to delete: ";  cin >> id;
+        int i = find(id);
+        if (i == -1) { cout << "Student not found.\n"; return; }
+        cout << "Delete " << s[i].name << " and all their payments? (y/n): ";  cin >> c;
+        if (c != 'y' && c != 'Y') { cout << "Cancelled.\n"; return; }
+
+        for (int k = i; k < count - 1; k++) s[k] = s[k + 1];     // remove from array
+        count--;
+
+        ofstream sf("scholars.txt");                              // rewrite scholar list
+        for (int k = 0; k < count; k++)
+            sf << s[k].id << ' ' << s[k].total << ' ' << s[k].each << ' ' << s[k].name << '\n';
+        sf.close();
+
+        Instalment all[2000];                                     // keep other students' payments
+        int n = 0;
+        ifstream in("instalments.txt");
+        while (n < 2000 && in >> all[n].studentId >> all[n].number >> all[n].amount >> all[n].date)
+            if (all[n].studentId != id) n++;
+        in.close();
+        ofstream out("instalments.txt");                          // rewrite payments file
+        for (int k = 0; k < n; k++)
+            out << all[k].studentId << ' ' << all[k].number << ' ' << all[k].amount << ' ' << all[k].date << '\n';
+        cout << "Student deleted.\n";
     }
+};
 
 int main() {
     Register r;
