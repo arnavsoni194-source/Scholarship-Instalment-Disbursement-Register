@@ -187,10 +187,35 @@ public:
             pad(s[i].paidTotal(), 12);
             cout << s[i].due() << "\n";
         }
+    } 
+// 5. Pending instalments: student-wise detail, student-wise summary, overall total
+    void pendingReport() {
+        readFile();
+        int all = 0;
+        cout << "\nPENDING REPORT\n";
+        for (int i = 0; i < count; i++) {
+            if (s[i].pending() == 0) continue;
+            cout << s[i].id << " - " << s[i].name << "\n";
+            for (int n = 1; n <= s[i].total; n++) {
+                if (s[i].isPaid(n)) continue;
+                cout << "   Instalment " << n << " due Rs." << s[i].remaining(n);
+                if (s[i].paidAmt[n] > 0)
+                    cout << "  (paid Rs." << s[i].paidAmt[n] << " of Rs." << s[i].each << ")";
+                cout << "\n";
+            }
+            cout << "   Total due for " << s[i].name << ": Rs." << s[i].due() << "\n\n";
+            all += s[i].due();
+        }
+        if (all == 0) { cout << "No pending instalments.\n"; return; }
+
+        cout << "-----------------------------------\nSTUDENT-WISE TOTAL DUE\n";
+        for (int i = 0; i < count; i++)
+            if (s[i].pending() > 0) { pad(s[i].name, 22); cout << "Rs." << s[i].due() << "\n"; }
+        cout << "-----------------------------------\n";
+        pad("OVERALL TOTAL DUE", 22);
+        cout << "Rs." << all << "\n";
     }
 
-   
- 
 int main() {
     Register r;
     int ch, id;
